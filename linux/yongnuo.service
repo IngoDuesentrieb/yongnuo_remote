@@ -1,0 +1,16 @@
+[Unit]
+Description=Yongnuo BLE Daemon
+After=bluetooth.service network-online.target
+Wants=bluetooth.service network-online.target
+
+[Service]
+ExecStart=/opt/yongnuo/venv/bin/python /opt/yongnuo/yongnuo-daemon-linux.py
+# Zuordnung ggf. hier überschreiben:
+#Environment=YONGNUO_MAC=FA:06:55:37:8C:2C
+# MQTT-Zugang (Host, User, Passwort) steht in /etc/yongnuo.env
+EnvironmentFile=-/etc/yongnuo.env
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
